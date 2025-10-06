@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Plants</title>
+</head>
+<body>
+    <h2>🔍 Search Plant Details</h2>
+    <form method="POST">
+        <input type="text" name="plant_name" placeholder="Enter plant name" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if result is not none %}
+        {% if result.empty %}
+            <p>No matching plants found.</p>
+        {% else %}
+            {% for _, row in result.iterrows() %}
+                <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+                    <h3>{{ row["Common Name"] }} ({{ row["Scientific Name"] }})</h3>
+                    <img src="{{ row['Image URL'] }}" alt="Plant Image" width="200"><br><br>
+                    <b>Family:</b> {{ row["Family"] }}<br>
+                    <b>Native Region:</b> {{ row["Native Region"] }}<br>
+                    <b>Air Pollutants Removed:</b> {{ row["Air Pollutants Removed"] }}<br>
+                    <b>Effectiveness:</b> {{ row["Effectiveness Rating"] }}<br>
+                    <b>Light Requirements:</b> {{ row["Light Requirements"] }}<br>
+                    <b>Watering Frequency:</b> {{ row["Watering Frequency"] }}<br>
+                    <b>Pet Friendly:</b> {{ row["Pet Friendly"] }}<br>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endif %}
+</body>
+</html>

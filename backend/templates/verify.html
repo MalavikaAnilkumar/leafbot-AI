@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify Plant</title>
+</head>
+<body>
+    <h2>🪴 Verify Plant Image</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="plant_image" accept="image/*" required>
+        <button type="submit">Upload & Identify</button>
+    </form>
+
+    {% if plant_info %}
+        <h3>AI Result:</h3>
+        <p>{{ plant_info }}</p>
+    {% endif %}
+
+    {% if match_data is not none %}
+        <h3>Dataset Match Found:</h3>
+        {% for _, row in match_data.iterrows() %}
+            <h4>{{ row["Common Name"] }} ({{ row["Scientific Name"] }})</h4>
+            <img src="{{ row['Image URL'] }}" alt="Plant" width="200"><br>
+            <b>Air Pollutants Removed:</b> {{ row["Air Pollutants Removed"] }}<br>
+            <b>Light Requirements:</b> {{ row["Light Requirements"] }}<br>
+            <b>Watering Frequency:</b> {{ row["Watering Frequency"] }}<br>
+        {% endfor %}
+    {% endif %}
+</body>
+</html>
